@@ -210,10 +210,10 @@ class Server {
       // Start the server
       this.httpServer.listen(this.port, () => {
         logger.info(`🚀 Server is running on port ${this.port}`);
-    logger.info(`📱 Environment: ${process.env['NODE_ENV']}`);
-    logger.info(`🌐 API Version: ${process.env['API_VERSION'] || 'v1'}`);
-    logger.info(`🔗 Health check: http://localhost:${this.port}/health`);
-    logger.info(`📡 Socket.IO server is ready`);
+        logger.info(`📱 Environment: ${process.env['NODE_ENV']}`);
+        logger.info(`🌐 API Version: ${process.env['API_VERSION'] || 'v1'}`);
+        logger.info(`🔗 Health check: http://localhost:${this.port}/health`);
+        logger.info(`📡 Socket.IO server is ready`);
       });
     } catch (error) {
       logger.error('❌ Failed to start server:', error);

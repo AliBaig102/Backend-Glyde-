@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { AuthController } from '@/controllers/index';
 import { validate } from '@/middleware/validation';
 import {
+  loginValidation,
   signupValidation,
   verifyEmailValidation,
 } from '@/validations/auth.validation';
@@ -22,7 +23,7 @@ router.post('/user-signup', validate(signupValidation), AuthController.signup);
  * @access  Public
  * @body    email, password
  */
-// router.post('/user-login', validate(loginValidation), AuthController.login);
+router.post('/user-login', validate(loginValidation), AuthController.login);
 
 /**
  * @route   POST /api/v1/auth/verify-email
