@@ -3,6 +3,7 @@ import { AuthController } from '@/controllers/index';
 import { validate } from '@/middleware/validation';
 import {
   loginValidation,
+  resendVerificationEmailValidation,
   signupValidation,
   verifyEmailValidation,
 } from '@/validations/auth.validation';
@@ -26,15 +27,27 @@ router.post('/user-signup', validate(signupValidation), AuthController.signup);
 router.post('/user-login', validate(loginValidation), AuthController.login);
 
 /**
- * @route   POST /api/v1/auth/verify-email
+ * @route   POST /api/v1/auth/user-verify-email
  * @desc    Verify user email
  * @access  Public
  * @body    email, otp
  */
 router.post(
-  '/verify-email',
+  '/user-verify-email',
   validate(verifyEmailValidation),
   AuthController.verifyEmail
+);
+
+/**
+ * @route   POST /api/v1/auth/resend-verification-email
+ * @desc    Resend OTP
+ * @access  Public
+ * @body    email
+ */
+router.post(
+  '/resend-verification-email',
+  validate(resendVerificationEmailValidation),
+  AuthController.resendVerificationEmail
 );
 
 export default router;

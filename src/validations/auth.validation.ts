@@ -42,3 +42,11 @@ export const verifyEmailValidation = z.object({
       .min(6, 'OTP must be 6 characters long'),
   }),
 });
+
+export const resendVerificationEmailValidation = z.object({
+  body: z.object({
+    email: z
+      .string({ message: 'Email is required' })
+      .email('Invalid email address'),
+  }),
+});
